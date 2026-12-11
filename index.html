@@ -1,51 +1,100 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b10"><title>MAX PAY | لوحة العميل</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>MAX PAY</title>
 <style>
-:root{--bg:#090b10;--panel:#11151d;--panel2:#171d27;--gold:#d6ad55;--gold2:#f1d58c;--muted:#9aa4b2;--line:#27303d;--green:#39c58a;--red:#ef6b73}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#272113 0,transparent 30%),var(--bg);color:#f5f6f8;font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh}.side{width:250px;background:#0d1118;border-left:1px solid var(--line);padding:24px 16px;position:fixed;right:0;top:0;bottom:0;overflow:auto}.brand{font-size:25px;font-weight:900;letter-spacing:1px;color:var(--gold);padding:8px 12px 28px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:5px}.nav{display:grid;gap:7px}.nav button{background:transparent;border:1px solid transparent;color:#c4cbd5;text-align:right;padding:13px 14px;border-radius:10px}.nav button.active,.nav button:hover{background:#201b11;border-color:#5b4824;color:var(--gold2)}.main{margin-right:250px;width:calc(100% - 250px);padding:28px;max-width:1600px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.top h1{font-size:25px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:7px}.pill{border:1px solid #4c4129;color:var(--gold2);padding:8px 12px;border-radius:30px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,var(--panel),#0f131a);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-8{grid-column:span 8}.span-12{grid-column:span 12}.label{color:var(--muted);font-size:13px}.amount{font-size:27px;font-weight:800;margin:13px 0 5px}.gold{color:var(--gold2)}.positive{color:var(--green)}.negative{color:var(--red)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:9px;padding:11px 16px;background:linear-gradient(135deg,var(--gold),#9c742d);color:#15110a;font-weight:700}.btn.secondary{background:#202733;color:#e9edf3;border:1px solid #354050}.btn.ghost{background:transparent;border:1px solid var(--line);color:#dce2ea}.btn:disabled{opacity:.5;cursor:not-allowed}.section{display:none}.section.active{display:block}.section-title{margin:0 0 16px;font-size:20px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:13px;color:#c5ccd6}.field input,.field select,.field textarea{width:100%;background:#0a0e14;color:#fff;border:1px solid #303b49;border-radius:9px;padding:12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.note{color:var(--muted);font-size:12px;line-height:1.8}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:500px}th,td{text-align:right;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:500}.tag{font-size:11px;padding:5px 9px;border-radius:20px;background:#202a35;color:#cbd5e1}.tag.goldtag{background:#332a18;color:var(--gold2)}.market{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}.market:last-child{border:0}.toast{position:fixed;bottom:20px;left:20px;background:#1b2730;border:1px solid #3d5a4c;color:#d9ffeb;padding:13px 18px;border-radius:10px;display:none;z-index:20;box-shadow:0 10px 35px #0008}.toast.show{display:block}.mobile-head{display:none}.muted{color:var(--muted)}.statline{display:flex;justify-content:space-between;gap:12px;margin:12px 0}.empty{padding:25px;text-align:center;color:var(--muted)}.footer{color:#687384;font-size:11px;margin-top:26px;text-align:center;line-height:1.8}
-@media(max-width:950px){.side{width:205px}.main{margin-right:205px;width:calc(100% - 205px);padding:20px}.span-3{grid-column:span 6}.span-4{grid-column:span 6}.span-8{grid-column:span 12}}
-@media(max-width:650px){.shell{display:block}.side{position:static;width:100%;padding:12px;border-left:0;border-bottom:1px solid var(--line)}.brand{padding:7px 10px 13px}.nav{display:flex;overflow:auto;padding-bottom:5px}.nav button{white-space:nowrap;padding:10px}.main{margin:0;width:100%;padding:16px}.top{align-items:flex-start}.top h1{font-size:20px}.span-3,.span-4,.span-6,.span-8,.span-12{grid-column:span 12}.amount{font-size:24px}}
-</style></head>
+:root{--bg:#090b10;--panel:#121722;--line:#252d3b;--gold:#d9b45b;--muted:#9aa4b5;--white:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Tahoma,sans-serif}
+header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#0d1119}
+.logo{font-size:25px;font-weight:800;letter-spacing:1px;color:var(--gold)}.tag{color:var(--muted);font-size:12px;margin-top:5px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 5%;border-bottom:1px solid var(--line)}
+button{cursor:pointer;border:1px solid var(--line);background:#171e2b;color:var(--white);padding:10px 15px;border-radius:9px;font-size:14px}
+button.active,button.primary{background:var(--gold);color:#111;border-color:var(--gold);font-weight:bold}
+main{max-width:1150px;margin:28px auto;padding:0 18px}.page{display:none}.page.active{display:block}
+h1{font-size:27px;margin:0 0 8px}h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted);line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.value{font-size:25px;color:var(--gold);font-weight:bold;margin-top:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+input,select{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#0c111a;color:var(--white);margin:8px 0 14px}
+label{display:block;color:#c7cfdb;font-size:14px}
+.notice{border:1px solid #66552d;background:#211c10;color:#e8d39a;padding:13px;border-radius:10px;line-height:1.7;margin:18px 0}
+footer{text-align:center;color:var(--muted);padding:30px;border-top:1px solid var(--line);margin-top:45px;font-size:12px}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:600px){header{align-items:flex-start;gap:10px;flex-direction:column}nav button{flex:1}}
+</style>
+</head>
 <body>
-<div class="shell">
-<aside class="side"><div class="brand">MAX PAY<small>SMART FINANCIAL PLATFORM</small></div>
-<nav class="nav" id="nav">
-<button class="active" data-page="home">⌂　الرئيسية</button><button data-page="wallet">▣　المحفظة</button><button data-page="deposit">＋　الإيداع</button><button data-page="withdraw">↗　السحب</button><button data-page="markets">⌁　الأسواق</button><button data-page="academy">▤　الأكاديمية</button><button data-page="vip">♛　العضوية والمزايا</button><button data-page="security">◇　الأمان</button><button data-page="support">☏　الدعم والشكاوى</button>
-</nav></aside>
-<main class="main">
-<header class="top"><div><h1 id="pageTitle">مرحباً بك في MAX PAY</h1><div class="sub">لوحة تجريبية — جميع الأرصدة والطلبات المعروضة افتراضية</div></div><span class="pill">● حساب تجريبي DEMO</span></header>
-<section class="section active" id="home"><div class="grid">
-<div class="card span-3"><div class="label">إجمالي الرصيد التجريبي</div><div class="amount gold" id="balance">100,000.00 ج.م</div><div class="note">قيمة افتراضية للعرض فقط</div></div>
-<div class="card span-3"><div class="label">أرباح اليوم</div><div class="amount positive">+ 0.00 ج.م</div><div class="note">لا توجد صفقات حقيقية</div></div>
-<div class="card span-3"><div class="label">إجمالي الإيداعات</div><div class="amount">0.00 ج.م</div><div class="note">تجريبي</div></div>
-<div class="card span-3"><div class="label">حالة الحساب</div><div class="amount gold">DEMO</div><div class="note">غير متصل بنظام مالي</div></div>
-<div class="card span-8"><h3 class="section-title">الوصول السريع</h3><div class="actions"><button class="btn" data-go="deposit">إيداع تجريبي</button><button class="btn secondary" data-go="withdraw">طلب سحب تجريبي</button><button class="btn ghost" data-go="markets">عرض الأسواق</button></div><p class="note">يمكنك تجربة التنقل والنماذج. لا يتم إرسال أي طلب إلى الشركة ولا يتم تحويل أموال.</p></div>
-<div class="card span-4"><h3 class="section-title">حالة المنصة</h3><div class="statline"><span class="muted">واجهة العميل</span><b class="positive">تعمل محلياً</b></div><div class="statline"><span class="muted">قاعدة البيانات</span><b class="negative">غير متصلة</b></div><div class="statline"><span class="muted">التداول الحي</span><b class="negative">غير مفعل</b></div></div>
-<div class="card span-12"><h3 class="section-title">آخر النشاطات</h3><div class="table-wrap"><table><thead><tr><th>النشاط</th><th>التاريخ</th><th>الحالة</th><th>القيمة</th></tr></thead><tbody id="activity"><tr><td colspan="4" class="empty">لا توجد نشاطات تجريبية بعد</td></tr></tbody></table></div></div>
-</div></section>
-<section class="section" id="wallet"><h2 class="section-title">المحفظة</h2><div class="grid"><div class="card span-6"><div class="label">الرصيد المتاح (تجريبي)</div><div class="amount gold" id="walletBalance">100,000.00 ج.م</div></div><div class="card span-6"><div class="label">الرصيد المحجوز</div><div class="amount">0.00 ج.م</div></div><div class="card span-12"><p class="note">هذه محفظة واجهة فقط. لا يوجد دفتر أستاذ مالي أو رصيد حقيقي في هذه النسخة.</p></div></div></section>
-<section class="section" id="deposit"><h2 class="section-title">طلب إيداع تجريبي</h2><div class="grid"><div class="card span-6"><div class="field"><label>اختر طريقة الإيداع</label><select id="depMethod"><option>Vodafone Cash</option><option>InstaPay</option><option>تحويل بنكي</option></select></div><div class="field"><label>مبلغ الإيداع بالجنيه</label><input id="depAmount" type="number" min="1" placeholder="مثال: 5000"></div><div class="field"><label>رقم/مرجع التحويل (تجريبي)</label><input id="depRef" placeholder="اكتب مرجعاً افتراضياً"></div><button class="btn" id="depSubmit">إرسال طلب تجريبي</button><p class="note">لا ترفع إيصالات حقيقية هنا. الطلب لا يصل إلى موظفي المالية ولا يضيف أموالاً.</p></div><div class="card span-6"><h3>عروض الإيداع — للعرض فقط</h3><div class="market"><span>2,500 ج.م</span><b class="gold">بونص 15%</b></div><div class="market"><span>5,000 ج.م</span><b class="gold">بونص 25%</b></div><div class="market"><span>10,000 ج.م</span><b class="gold">بونص 50%</b></div><div class="market"><span>20,000 ج.م</span><b class="gold">بونص 100%</b></div><p class="note">العروض وشروطها لا تصبح نافذة قبل مراجعة قانونية واعتمادها رسمياً.</p></div></div></section>
-<section class="section" id="withdraw"><h2 class="section-title">طلب سحب تجريبي</h2><div class="grid"><div class="card span-6"><div class="field"><label>مبلغ السحب</label><input id="wdAmount" type="number" min="1" placeholder="المبلغ بالجنيه"></div><div class="field"><label>طريقة الاستلام</label><select id="wdMethod"><option>Vodafone Cash</option><option>InstaPay</option><option>تحويل بنكي</option></select></div><div class="field"><label>بيانات الاستلام (تجريبية)</label><input id="wdDetails" placeholder="بيانات غير حقيقية للاختبار"></div><button class="btn" id="wdSubmit">إنشاء طلب تجريبي</button><p class="note">لن يتم حجز أو خصم أي رصيد حقيقي.</p></div><div class="card span-6"><h3>آلية العمل المطلوبة قبل الإطلاق</h3><p class="note">التحقق من هوية العميل، مراجعة مصدر الأموال، منع تكرار الطلب، حجز الرصيد في دفتر الأستاذ، ومراجعة بشرية قبل تنفيذ التحويل.</p></div></div></section>
-<section class="section" id="markets"><h2 class="section-title">الأسواق</h2><div class="grid"><div class="card span-6" id="marketList"></div><div class="card span-6"><h3>ملاحظة الأسعار</h3><p class="note">الأسماء والأسعار التالية أمثلة شكلية ثابتة وليست أسعار سوق مباشرة أو عروضاً للتداول. يلزم مزود بيانات مرخص وتكامل تداول مستقل.</p></div></div></section>
-<section class="section" id="academy"><h2 class="section-title">MAX PAY Academy</h2><div class="grid"><div class="card span-4"><h3>أساسيات الأسواق</h3><p class="note">مقدمة تعليمية عن أنواع الأسواق والمخاطر.</p><span class="tag">قريباً</span></div><div class="card span-4"><h3>إدارة رأس المال</h3><p class="note">مفاهيم حجم الصفقة وحدود المخاطرة.</p><span class="tag">قريباً</span></div><div class="card span-4"><h3>التحليل الفني</h3><p class="note">قراءة الاتجاهات والمؤشرات بصورة تعليمية.</p><span class="tag">قريباً</span></div></div></section>
-<section class="section" id="vip"><h2 class="section-title">العضوية والمزايا</h2><div class="grid"><div class="card span-4"><h3>Standard</h3><p class="note">الوصول الأساسي إلى الحساب التجريبي.</p></div><div class="card span-4"><h3>Advanced</h3><p class="note">مزايا إضافية بعد اعتماد الشروط.</p></div><div class="card span-4"><h3 class="gold">VIP</h3><p class="note">خدمات دعم ومتابعة وفق شروط مكتوبة وموافقات تنظيمية.</p></div></div></section>
-<section class="section" id="security"><h2 class="section-title">الأمان</h2><div class="grid"><div class="card span-6"><h3>حماية الحساب</h3><p class="note">تفعيل المصادقة الثنائية وإدارة الجلسات والتحقق من الأجهزة تحتاج ربطاً بخدمة هوية آمنة.</p><span class="tag goldtag">غير مفعّل في النسخة التجريبية</span></div><div class="card span-6"><h3>المستندات</h3><p class="note">لا ترفع مستندات هوية أو بيانات بنكية إلى هذه النسخة التجريبية.</p></div></div></section>
-<section class="section" id="support"><h2 class="section-title">الدعم والشكاوى</h2><div class="grid"><div class="card span-6"><div class="field"><label>نوع الطلب</label><select id="ticketType"><option>استفسار</option><option>شكوى</option><option>مشكلة تقنية</option></select></div><div class="field"><label>تفاصيل الطلب</label><textarea id="ticketText" rows="4" placeholder="اكتب رسالتك التجريبية"></textarea></div><button class="btn" id="ticketSubmit">إنشاء تذكرة تجريبية</button><p class="note">التذكرة تظهر كتجربة داخل المتصفح فقط ولا تصل إلى فريق الدعم.</p></div><div class="card span-6"><h3>قنوات الدعم الرسمية</h3><p class="note">ستضاف بيانات التواصل الرسمية بعد اعتمادها وربط نظام التذاكر.</p></div></div></section>
-<div class="footer">MAX PAY — نسخة واجهة تجريبية فقط © 2026<br>لا تنفذ تداولاً أو إيداعاً أو سحباً حقيقياً، ولا تحتفظ بأموال أو بيانات عملاء.</div>
-</main></div><div class="toast" id="toast"></div>
+<header><div><div class="logo">MAX PAY</div><div class="tag">منصة الخدمات المالية — واجهة تجريبية</div></div><div class="small">نسخة عرض تجريبية</div></header>
+<nav id="nav">
+<button class="active" data-page="home">الرئيسية</button>
+<button data-page="wallet">المحفظة</button>
+<button data-page="deposit">الإيداع</button>
+<button data-page="withdraw">السحب</button>
+<button data-page="markets">الأسواق</button>
+<button data-page="academy">الأكاديمية</button>
+<button data-page="security">الأمان</button>
+<button data-page="support">الدعم</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<h1>مرحباً بك في MAX PAY</h1><p class="muted">تابع حسابك واستكشف أقسام المنصة من مكان واحد.</p>
+<div class="grid">
+<div class="card"><div class="muted">الرصيد التجريبي</div><div class="value" id="homeBalance">100,000.00 EGP</div></div>
+<div class="card"><div class="muted">حالة الحساب</div><div class="value">Demo</div></div>
+<div class="card"><div class="muted">الأصول المتاحة للعرض</div><div class="value">Forex · Gold · Crypto</div></div>
+</div>
+<div class="notice">هذه نسخة واجهة تجريبية فقط. الأرصدة والأسعار والطلبات المعروضة غير حقيقية، ولا يتم استقبال أموال أو تنفيذ عمليات تداول.</div>
+<div class="actions"><button class="primary" data-go="deposit">إيداع تجريبي</button><button data-go="markets">استعراض الأسواق</button></div>
+</section>
+<section id="wallet" class="page">
+<h1>المحفظة</h1><p class="muted">ملخص الرصيد التجريبي داخل هذه الواجهة.</p>
+<div class="card"><div class="muted">الرصيد الحالي</div><div class="value" id="walletBalance">100,000.00 EGP</div><p class="small">هذا الرقم محفوظ داخل متصفحك فقط وليس رصيداً مالياً حقيقياً.</p></div>
+</section>
+<section id="deposit" class="page">
+<h1>الإيداع</h1><p class="muted">نموذج توضيحي لا يرسل أي تحويلات أو طلبات إلى الشركة.</p>
+<div class="card"><label>اختر مبلغاً تجريبياً</label><select id="depositAmount"><option value="2500">2,500 جنيه — بونص توضيحي 15%</option><option value="5000">5,000 جنيه — بونص توضيحي 25%</option><option value="10000">10,000 جنيه — بونص توضيحي 50%</option><option value="20000">20,000 جنيه — بونص توضيحي 100%</option><option value="0">مبلغ آخر</option></select><label>المبلغ الآخر بالجنيه</label><input id="customDeposit" type="number" min="1" placeholder="اكتب المبلغ"><button class="primary" id="depositBtn">إضافة للمحاكاة</button><p id="depositMsg" class="muted"></p></div>
+</section>
+<section id="withdraw" class="page">
+<h1>السحب</h1><p class="muted">طلب سحب تجريبي من الرصيد المحلي فقط.</p>
+<div class="card"><label>المبلغ بالجنيه</label><input id="withdrawAmount" type="number" min="1" placeholder="اكتب المبلغ"><button class="primary" id="withdrawBtn">تنفيذ سحب تجريبي</button><p id="withdrawMsg" class="muted"></p></div>
+</section>
+<section id="markets" class="page">
+<h1>الأسواق</h1><p class="muted">قائمة شكلية للتوضيح فقط — الأسعار ليست مباشرة ولا تصلح لاتخاذ قرارات مالية.</p>
+<div class="grid"><div class="card">الذهب <div class="value">XAU/USD</div></div><div class="card">اليورو / الدولار <div class="value">EUR/USD</div></div><div class="card">البيتكوين <div class="value">BTC/USD</div></div><div class="card">النفط <div class="value">OIL/USD</div></div></div>
+</section>
+<section id="academy" class="page"><h1>MAX PAY Academy</h1><div class="card"><h2>التعلم المالي</h2><p class="muted">قسم مخصص للدروس والمحتوى التعليمي. يمكن إضافة المواد بعد تجهيز نظام إدارة المحتوى.</p></div></section>
+<section id="security" class="page"><h1>الأمان</h1><div class="card"><h2>حماية الحساب</h2><p class="muted">قبل إطلاق الخدمة الفعلية، يجب إضافة تسجيل دخول آمن، والتحقق بخطوتين، وإدارة الجلسات، وسجل تدقيق للعمليات.</p></div></section>
+<section id="support" class="page"><h1>الدعم والمساعدة</h1><div class="card"><h2>مركز الدعم</h2><p class="muted">قنوات الدعم ونظام التذاكر غير متصلين في هذه النسخة التجريبية.</p></div></section>
+</main>
+<footer>© MAX PAY — واجهة تجريبية غير متصلة بنظام مالي أو مزود تداول.</footer>
 <script>
-const titles={home:"مرحباً بك في MAX PAY",wallet:"المحفظة",deposit:"الإيداع",withdraw:"السحب",markets:"الأسواق",academy:"الأكاديمية",vip:"العضوية والمزايا",security:"الأمان",support:"الدعم والشكاوى"};
-const nav=document.getElementById('nav');
-function go(page){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===page));nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('pageTitle').textContent=titles[page]||titles.home;window.scrollTo({top:0,behavior:'smooth'});}
-nav.addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}
-function addActivity(type,amount){const body=document.getElementById('activity');if(body.querySelector('.empty'))body.innerHTML='';const tr=document.createElement('tr');[type,new Date().toLocaleString('ar-EG'),'<span class="tag goldtag">تجريبي</span>',Number(amount).toLocaleString('en-US')+' ج.م'].forEach((v,i)=>{const td=document.createElement('td');if(i===2)td.innerHTML=v;else td.textContent=v;tr.appendChild(td)});body.prepend(tr)}
-document.getElementById('depSubmit').addEventListener('click',()=>{const a=Number(document.getElementById('depAmount').value);if(!a||a<1)return toast('اكتب مبلغاً صحيحاً');addActivity('طلب إيداع تجريبي',a);toast('تم تسجيل الطلب داخل هذه الصفحة فقط');document.getElementById('depAmount').value='';document.getElementById('depRef').value='';});
-document.getElementById('wdSubmit').addEventListener('click',()=>{const a=Number(document.getElementById('wdAmount').value);if(!a||a<1)return toast('اكتب مبلغاً صحيحاً');if(!document.getElementById('wdDetails').value.trim())return toast('اكتب بيانات تجريبية');addActivity('طلب سحب تجريبي',a);toast('تم إنشاء الطلب التجريبي محلياً فقط');document.getElementById('wdAmount').value='';document.getElementById('wdDetails').value='';});
-document.getElementById('ticketSubmit').addEventListener('click',()=>{if(!document.getElementById('ticketText').value.trim())return toast('اكتب تفاصيل الطلب');toast('تم إنشاء تذكرة تجريبية محلياً فقط');document.getElementById('ticketText').value='';});
-document.getElementById('marketList').innerHTML=[['EUR/USD','1.0840','+0.12%'],['GOLD','2,350.00','+0.31%'],['SILVER','29.40','-0.08%'],['OIL','78.20','+0.22%'],['BTC/USD','67,200','+1.14%'],['S&P 500','5,300','+0.18%']].map(x=>`<div class="market"><span>${x[0]}</span><b>${x[1]}</b><span class="${x[2][0]==='+'?'positive':'negative'}">${x[2]}</span></div>`).join('');
-</script></body></html>
+(function(){
+let balance=100000;
+const fmt=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' EGP';
+function update(){document.getElementById('homeBalance').textContent=fmt(balance);document.getElementById('walletBalance').textContent=fmt(balance);}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+document.getElementById('depositBtn').addEventListener('click',()=>{
+let preset=Number(document.getElementById('depositAmount').value);
+let amount=preset===0?Number(document.getElementById('customDeposit').value):preset;
+const msg=document.getElementById('depositMsg');
+if(!Number.isFinite(amount)||amount<=0){msg.textContent='اكتب مبلغاً صحيحاً.';return;}
+balance+=amount;update();msg.textContent='تمت الإضافة إلى الرصيد التجريبي فقط: '+fmt(amount);
+});
+document.getElementById('withdrawBtn').addEventListener('click',()=>{
+let amount=Number(document.getElementById('withdrawAmount').value);
+const msg=document.getElementById('withdrawMsg');
+if(!Number.isFinite(amount)||amount<=0){msg.textContent='اكتب مبلغاً صحيحاً.';return;}
+if(amount>balance){msg.textContent='الرصيد التجريبي غير كافٍ.';return;}
+balance-=amount;update();msg.textContent='تم الخصم من المحاكاة فقط: '+fmt(amount);
+});
+update();
+})();
+</script>
+</body>
+</html>
